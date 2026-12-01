@@ -223,3 +223,77 @@ try{if(!run()){document.addEventListener('DOMContentLoaded',function(){try{run()
   window.addEventListener('resize',snTopBar);
   setTimeout(snTopBar,1500);
 })();
+
+
+/* Market Update page (/content/market-update), 12/1/26: numbers load from the Google Sheet
+   "Website Market Update - Data" in Brain 2, so monthly updates need no website login.
+   The sign-up box submits through the site's Property Alerts form (laForm). */
+(function(){
+  var SHEET='1Lg5gDIRnGOZk_PxKkNJ9iJuiyjdLrI7gu_HO3dSNgQg';
+  function run(){
+    var box=document.getElementById('sn-market');
+    if(!box||box.getAttribute('data-done'))return;
+    box.setAttribute('data-done','1');
+    box.innerHTML='<p style="color:#777">Loading the latest numbers...</p>';
+    fetch('https://docs.google.com/spreadsheets/d/'+SHEET+'/gviz/tq?tqx=out:csv&sheet=Sheet1',{cache:'no-store'})
+      .then(function(r){return r.text()})
+      .then(function(t){render(box,parse(t))})
+      .catch(function(){box.innerHTML='<p>The latest numbers are loading slowly. Call or text me at <a href="tel:9547374106">954.737.4106</a> and I will send them to you.</p>'});
+  }
+  function parse(t){
+    var rows=[],row=[],f='',q=false;
+    for(var i=0;i<t.length;i++){var c=t[i];
+      if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+      else if(c=='\n'){row.push(f);rows.push(row);row=[];f=''}else if(c!='\r')f+=c}
+    if(f||row.length){row.push(f);rows.push(row)}
+    var h=rows.shift(),meta={},data=[];
+    rows.forEach(function(r){var o={};h.forEach(function(k,j){o[k]=r[j]||''});
+      if(o.county=='_meta')meta[o.type]=o.median;else if(o.county)data.push(o)});
+    return {meta:meta,data:data};
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(box,d){
+    var by={},order=[];
+    d.data.forEach(function(r){if(!by[r.county]){by[r.county]=[];order.push(r.county)}by[r.county].push(r)});
+    var h='<div class="snm-head"><span class="snm-badge">Updated with '+esc(d.meta.month||'')+' data</span></div>';
+    order.forEach(function(c){
+      var take='';
+      h+='<div class="snm-card"><h2 class="snm-county">'+esc(c)+' County</h2><div class="snm-grid">';
+      by[c].forEach(function(r){
+        if(r.takeaway)take=r.takeaway;
+        h+='<div class="snm-cell"><div class="snm-type">'+esc(r.type)+'</div>'+
+          '<div class="snm-price">'+esc(r.median)+'</div>'+
+          '<div class="snm-sub">Median price, '+esc(r.change)+' from last year</div>'+
+          '<div class="snm-line"><b>'+esc(r.days)+' days</b> to go under contract (was '+esc(r.days_prior)+')</div>'+
+          '<div class="snm-line"><b>'+esc(r.inventory)+' months</b> of inventory, a '+esc(r.market)+'</div></div>';
+      });
+      h+='</div>'+(take?'<p class="snm-take">'+esc(take)+'</p>':'')+'</div>';
+    });
+    h+='<div class="snm-signup" id="snm-signup"><h2>Get this market update every month</h2>'+
+      '<p>Plus the numbers for your own neighborhood, sent by me personally. No spam, unsubscribe anytime.</p>'+
+      '<div class="snm-form"><input id="snm-name" type="text" placeholder="Your name" autocomplete="name">'+
+      '<input id="snm-email" type="email" placeholder="Your email" autocomplete="email">'+
+      '<input id="snm-area" type="text" placeholder="Your city or neighborhood (optional)">'+
+      '<button type="button" id="snm-btn">Send me the monthly update</button></div><p id="snm-msg" class="snm-msg"></p></div>'+
+      '<p class="snm-src">Source: MIAMI REALTORS&reg; '+esc(d.meta.month||'')+' reports'+(d.meta.released?', released '+esc(d.meta.released):'')+
+      '. Under 5 months of inventory favors sellers, over 9 favors buyers. Information deemed reliable but not guaranteed; please verify.</p>';
+    box.innerHTML=h;
+    document.getElementById('snm-btn').addEventListener('click',signup);
+  }
+  function signup(){
+    var n=document.getElementById('snm-name').value.trim(),e=document.getElementById('snm-email').value.trim(),a=document.getElementById('snm-area').value.trim(),m=document.getElementById('snm-msg');
+    if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.textContent='Please enter your name and a valid email.';return}
+    var ln=document.getElementById('laName'),le=document.getElementById('laEmail'),ld=document.getElementById('laDesc'),lb=document.getElementById('laBtn');
+    if(!ln||!le||!ld||!lb){location.href='/contact';return}
+    ln.value=n;le.value=e;ld.value='Monthly market update sign-up (Market Update page).'+(a?' Area: '+a+'.':'');
+    lb.click();
+    try{if(window.gtag)gtag('event','generate_lead',{form:'market_update_signup'})}catch(x){}
+    m.textContent='Thank you, '+n.split(' ')[0]+'! You are on the list for the monthly market update.';
+    document.getElementById('snm-btn').disabled=true;
+  }
+  if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
+  window.addEventListener('load',run);
+})();
+/* Keep /content/market-update out of the site menus for now (12/1/26); remove this block to show it in the menu. */
+(function(){function h(){document.querySelectorAll('a[href$="/content/market-update"]').forEach(function(a){var li=a.closest('li');if(li&&a.closest('nav,header,.menu,#menu,.navbar,footer,.menu-top'))li.style.display='none';});}h();document.addEventListener('DOMContentLoaded',h);setTimeout(h,1500);setTimeout(h,4000);})();
