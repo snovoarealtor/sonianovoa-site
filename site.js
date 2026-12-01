@@ -295,5 +295,3 @@ try{if(!run()){document.addEventListener('DOMContentLoaded',function(){try{run()
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('load',run);
 })();
-/* Keep /content/market-update out of the site menus for now (12/1/26); remove this block to show it in the menu. */
-(function(){function h(){document.querySelectorAll('a[href$="/content/market-update"]').forEach(function(a){var li=a.closest('li');if(li&&a.closest('nav,header,.menu,#menu,.navbar,footer,.menu-top'))li.style.display='none';});}h();document.addEventListener('DOMContentLoaded',h);setTimeout(h,1500);setTimeout(h,4000);})();
