@@ -316,3 +316,10 @@ h1,h2,h3,h4,h5,h6,.ada-h4,li.no-submenu,li.has-submenu{color:#4A4A4A}
 .content div:has(> h3 > a[href*="/content/"]) p:last-child a{display:inline-block!important;padding:8px 14px;border:1px solid #4A4A4A;text-decoration:none!important;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600!important}
 .content div:has(> h3 > a[href*="/content/"]) p:last-child a::after{content:" \2192"}
 .content div:has(> h3 > a[href*="/content/"]):hover p:last-child a{background:#4A4A4A;color:#FFFFFF!important}
+
+
+/* Mobile search: move Filter / List view / Save search bar to the top, under the header (12/1/26). --sn-hdr is set by site.js */
+@media (max-width:1024px){
+  #mobile-button-container{top:var(--sn-hdr,44px)!important;bottom:auto!important;z-index:9999998!important;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+  body.sn-topbar #interactive-map{margin-top:40px!important;}
+}
