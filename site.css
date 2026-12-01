@@ -323,3 +323,27 @@ h1,h2,h3,h4,h5,h6,.ada-h4,li.no-submenu,li.has-submenu{color:#4A4A4A}
   #mobile-button-container{top:var(--sn-hdr,44px)!important;bottom:auto!important;z-index:9999998!important;box-shadow:0 2px 4px rgba(0,0,0,.2);}
   body.sn-topbar #interactive-map{margin-top:40px!important;}
 }
+
+
+/* Market Update page (12/1/26) */
+#sn-market{max-width:820px;}
+#sn-market .snm-head{margin:0 0 14px;}
+#sn-market .snm-badge{display:inline-block;background:#E6E2DC;color:#4A4A4A;font-size:13px;font-weight:600;padding:5px 12px;border-radius:14px;letter-spacing:.3px;}
+#sn-market .snm-card{background:#F4F3F1;border-left:4px solid #BDB9B5;padding:18px 20px;margin:0 0 16px;}
+#sn-market .snm-county{font-size:15px!important;letter-spacing:2.5px;text-transform:uppercase;margin:0 0 10px!important;color:#333!important;}
+#sn-market .snm-grid{display:flex;flex-wrap:wrap;gap:12px;}
+#sn-market .snm-cell{flex:1 1 220px;background:#fff;padding:12px 14px;border:1px solid #E2E0DD;}
+#sn-market .snm-type{font-size:12px;letter-spacing:1.5px;color:#777;text-transform:uppercase;}
+#sn-market .snm-price{font-family:Georgia,serif;font-size:26px;font-weight:700;color:#222;margin:2px 0;}
+#sn-market .snm-sub{font-size:13px;color:#666;margin-bottom:6px;}
+#sn-market .snm-line{font-size:14px;color:#444;line-height:1.5;}
+#sn-market .snm-take{margin:12px 0 0;font-size:15px;line-height:1.6;color:#444;}
+#sn-market .snm-signup{border:1px solid #E2E0DD;padding:20px;margin:22px 0 14px;text-align:center;}
+#sn-market .snm-signup h2{font-size:22px!important;margin:0 0 6px!important;}
+#sn-market .snm-signup p{margin:0 0 12px;color:#555;}
+#sn-market .snm-form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+#sn-market .snm-form input{flex:1 1 200px;padding:11px 12px;border:1px solid #CFCBC6;border-radius:6px;font-size:15px;}
+#sn-market .snm-form button{flex:1 1 100%;padding:13px;background:#4A4A4A;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer;}
+#sn-market .snm-form button:disabled{opacity:.6;}
+#sn-market .snm-msg{margin:10px 0 0!important;font-weight:600;color:#3A3A3A!important;}
+#sn-market .snm-src{font-size:12px;color:#888;}
