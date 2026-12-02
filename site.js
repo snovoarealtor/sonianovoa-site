@@ -295,3 +295,6 @@ try{if(!run()){document.addEventListener('DOMContentLoaded',function(){try{run()
   if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);
   window.addEventListener('load',run);
 })();
+
+/* 12/2/26 (Sonia approved): /index.php is the same page as the home page, so point its canonical at "/"; give images with no alt an empty alt (decorative). */
+(function(){try{function c(){if(/^\/index\.php$/i.test(location.pathname)){var l=document.querySelector('link[rel="canonical"]');if(!l){l=document.createElement('link');l.rel='canonical';document.head.appendChild(l);}l.href='https://sonianovoa.com/';}}function a(){var im=document.querySelectorAll('img:not([alt])');for(var i=0;i<im.length;i++)im[i].setAttribute('alt','');}c();a();document.addEventListener('DOMContentLoaded',function(){c();a();});window.addEventListener('load',function(){c();a();});}catch(e){}})();
